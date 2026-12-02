@@ -1,0 +1,7 @@
+# Configuracion local generada por instalador
+config/config.php
+.htaccess
+
+# Logs y temporales
+*.log
+/cache/
