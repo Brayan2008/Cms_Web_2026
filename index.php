@@ -43,6 +43,11 @@ PluginManager::doAction('init');
 $method  = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
 $uriPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $uriPath = '/' . trim($uriPath, '/');
+if ($uriPath === '/index.php' || $uriPath === '/index.html') {
+    $uriPath = '/';
+} elseif (str_starts_with($uriPath, '/index.php/')) {
+    $uriPath = substr($uriPath, strlen('/index.php')) ?: '/';
+}
 if ($uriPath !== '/' && str_ends_with($uriPath, '/')) {
     $uriPath = rtrim($uriPath, '/');
 }

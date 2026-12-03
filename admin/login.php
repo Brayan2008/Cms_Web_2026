@@ -2,6 +2,11 @@
 /**
  * Pantalla de inicio de sesion de BlogCMS (Admin / Editor / Autor)
  */
+if (!defined('BLOGCMS_ROOT')) {
+    header('Location: /admin/login');
+    exit;
+}
+
 if (Auth::check()) {
     Helpers::redirect('/admin');
 }
